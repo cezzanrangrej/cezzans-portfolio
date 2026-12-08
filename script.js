@@ -10,7 +10,7 @@ const SITE_CONFIG = {
   resumeUrl: "", // Optional external PDF URL; if empty, opens built-in print-ready LaTeX resume modal
   // To send emails directly from the browser (without opening a local mail app),
   // paste either a free Web3Forms access key OR a Formspree endpoint URL below:
-  web3formsKey: "", // e.g. "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" from https://web3forms.com
+  web3formsKey: "fea552b7-cce0-4252-bfb8-4d850cb9d023", // e.g. "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" from https://web3forms.com
   formEndpoint: "", // e.g. "https://formspree.io/f/xxxxxxxx" from https://formspree.io
   freelance: {
     prezzieBazaar: "https://www.prezziebazaar.in/", // e.g. "https://prezziebazaar.com"
@@ -833,32 +833,44 @@ function initEmailForm() {
     const { name, senderEmail, subject, message, body } = buildPayload();
 
     if (SITE_CONFIG.web3formsKey || SITE_CONFIG.formEndpoint) {
+      const originalText = sendBtn ? sendBtn.textContent : "Send Email ↗";
       if (sendBtn) {
         sendBtn.disabled = true;
         sendBtn.textContent = "Sending...";
       }
       try {
-        const endpoint = SITE_CONFIG.web3formsKey
-          ? "https://api.web3forms.com/submit"
-          : SITE_CONFIG.formEndpoint;
-        const payload = SITE_CONFIG.web3formsKey
-          ? { access_key: SITE_CONFIG.web3formsKey, name, email: senderEmail, subject, message }
-          : { name, email: senderEmail, subject, message };
-
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload),
-        });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        form.reset();
-        showToast(`Email sent to ${SITE_CONFIG.email}!`);
+        let res;
+        if (SITE_CONFIG.web3formsKey) {
+          const formData = new FormData(form);
+          formData.append("access_key", SITE_CONFIG.web3formsKey);
+          res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            body: formData,
+          });
+        } else {
+          res = await fetch(SITE_CONFIG.formEndpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ name, email: senderEmail, subject, message }),
+          });
+        }
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.success !== false) {
+          form.reset();
+          showToast(`Success! Your message has been sent to ${SITE_CONFIG.email}.`);
+        } else {
+          showToast(`Error: ${data.message || `HTTP ${res.status}`}`);
+        }
       } catch {
-        showToast("Could not send directly. Try Copy Draft or email manually.");
+        const msg =
+          window.location.protocol === "file:"
+            ? "Serve via http://localhost or deploy to send directly (file:// blocks form POSTs)."
+            : "Something went wrong. Please try again or use Copy Draft.";
+        showToast(msg);
       } finally {
         if (sendBtn) {
           sendBtn.disabled = false;
-          sendBtn.textContent = "Send Email ↗";
+          sendBtn.textContent = originalText;
         }
       }
       return;
