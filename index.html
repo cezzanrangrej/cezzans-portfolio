@@ -57,6 +57,13 @@
             <span class="mono-label">SYSTEM.PROFILE</span>
             <span class="mono-tag">BLR / IN</span>
           </div>
+          <div class="profile-identity">
+            <img class="profile-avatar" src="assets/cezzan-avatar.jpg" alt="Cezzan Rangrej portrait" width="76" height="76" decoding="async">
+            <div class="profile-identity-text">
+              <strong>Cezzan Rangrej</strong>
+              <span>CS &amp; Data Science · RNSIT</span>
+            </div>
+          </div>
           <dl class="profile-specs">
             <div>
               <dt>Focus</dt>
@@ -81,12 +88,100 @@
   </header>
 
   <main id="work">
-    <!-- Band 1: T0tly -->
+    <!-- Band 1: Talent Market Scout -->
+    <section class="band band-cyan" data-reveal aria-labelledby="proj-scout-title">
+      <div class="container">
+        <div class="band-header">
+          <div>
+            <span class="project-index mono-label">01 // LANGGRAPH AGENT · HIRING INTELLIGENCE</span>
+            <h2 id="proj-scout-title">Talent Market Scout</h2>
+          </div>
+          <div class="band-controls">
+            <button type="button" class="btn-trace" data-trace="talent-market-scout">
+              <span class="trace-icon" aria-hidden="true">▶</span> Trace Flow
+            </button>
+            <button type="button" class="btn-case" data-arch="talent-market-scout">
+              Architecture ↗
+            </button>
+            <button type="button" class="btn-case" data-modal="talent-market-scout">
+              Case Study ↗
+            </button>
+            <a class="btn-case" id="demo-talent-market-scout" href="https://joveo-tms.streamlit.app/" target="_blank"
+              rel="noopener noreferrer">
+              Live ↗
+            </a>
+            <a class="btn-icon-project" id="repo-talent-market-scout" href="https://github.com/cezzanrangrej/talent-market-scout-agent" target="_blank"
+              rel="noopener noreferrer" aria-label="Talent Market Scout GitHub repository" title="GitHub Repository">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="project-desc">
+          A LangGraph hiring-market intelligence agent for recruiters and hiring teams: ask a plain-English hiring
+          question (like "Senior Backend Engineer in Bengaluru") and get back a validated market brief in JSON and
+          Markdown, pulling live job postings from Adzuna and doing all salary and skill math deterministically in Python.
+        </p>
+
+        <div class="pipeline-box" data-pipeline="talent-market-scout">
+          <div class="pipeline-toolbar">
+            <span class="mono-label">LANGGRAPH WORKFLOW — CLICK A NODE TO INSPECT</span>
+            <span class="mono-status" data-status="talent-market-scout">Step 1 of 4</span>
+          </div>
+          <ol class="flow" role="list">
+            <li>
+              <button type="button" class="flow-node is-active" data-step="0">
+                <span class="node-num">01</span>
+                <span class="node-name">Intake &amp; Clarify</span>
+              </button>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li>
+              <button type="button" class="flow-node" data-step="1">
+                <span class="node-num">02</span>
+                <span class="node-name">Plan &amp; Fetch (Adzuna)</span>
+              </button>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li>
+              <button type="button" class="flow-node" data-step="2">
+                <span class="node-num">03</span>
+                <span class="node-name">Deterministic Analysis</span>
+              </button>
+            </li>
+            <li class="flow-arrow" aria-hidden="true">→</li>
+            <li>
+              <button type="button" class="flow-node" data-step="3">
+                <span class="node-num">04</span>
+                <span class="node-name">MarketBrief Output</span>
+              </button>
+            </li>
+          </ol>
+          <div class="node-inspector" data-inspector="talent-market-scout" aria-live="polite"></div>
+        </div>
+
+        <div class="band-footer">
+          <ul class="tag-list" aria-label="Technologies used">
+            <li>Python</li>
+            <li>LangGraph</li>
+            <li>OpenAI</li>
+            <li>FastAPI</li>
+            <li>Adzuna API</li>
+            <li>Rich</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Band 2: T0tly -->
     <section class="band band-lime" data-reveal aria-labelledby="proj-url-title">
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="project-index mono-label">01 // HIGH-LEVEL DESIGN</span>
+            <span class="project-index mono-label">02 // HIGH-LEVEL DESIGN</span>
             <h2 id="proj-url-title">T0tly</h2>
           </div>
           <div class="band-controls">
@@ -171,7 +266,7 @@
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="project-index mono-label">02 // RAZORPAY BUILDATHON · AI FINANCE CONTROLLER</span>
+            <span class="project-index mono-label">03 // RAZORPAY BUILDATHON · AI FINANCE CONTROLLER</span>
             <h2 id="proj-recon-title">ReconPilot</h2>
           </div>
           <div class="band-controls">
@@ -263,7 +358,7 @@
       <div class="container">
         <div class="band-header">
           <div>
-            <span class="project-index mono-label">03 // MAJOR PROJECT · TEAM OF 4 · RNSIT</span>
+            <span class="project-index mono-label">04 // MAJOR PROJECT · TEAM OF 4 · RNSIT</span>
             <h2 id="proj-lens-title">LENS</h2>
           </div>
           <div class="band-controls">
@@ -362,7 +457,7 @@
     <!-- Band 4: Technical Skills -->
     <section class="band band-paper" id="skills" data-reveal aria-labelledby="skills-title">
       <div class="container">
-        <span class="project-index mono-label">04 // TECHNICAL SKILLS</span>
+        <span class="project-index mono-label">05 // TECHNICAL SKILLS</span>
         <h2 id="skills-title">Toolkit &amp; Stack</h2>
         <p class="project-desc">Technologies and engineering fundamentals from production internships, system-design
           builds, and LLM tooling.</p>
@@ -435,7 +530,7 @@
     <!-- Band 5: Experience -->
     <section class="band band-ink" id="experience" data-reveal aria-labelledby="exp-title">
       <div class="container">
-        <span class="project-index mono-label lime-text">05 // WORK HISTORY</span>
+        <span class="project-index mono-label lime-text">06 // WORK HISTORY</span>
         <h2 id="exp-title">Experience</h2>
 
         <div class="exp-grid">
@@ -482,7 +577,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-intro">
-          <span class="project-index mono-label">06 // LET'S CONNECT</span>
+          <span class="project-index mono-label">07 // LET'S CONNECT</span>
           <h2>Hiring interns or engineers?</h2>
           <p class="project-desc">I'm looking for AI engineering and software roles in Bengaluru or remote.</p>
 

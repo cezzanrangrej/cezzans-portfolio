@@ -17,6 +17,7 @@ const SITE_CONFIG = {
     chefonic: "https://chefonic.co/", // e.g. "https://chefonic.in"
   },
   repos: {
+    "talent-market-scout": "https://github.com/cezzanrangrej/talent-market-scout-agent",
     "url-shortener": "https://github.com/cezzanrangrej/t0tly",
     reconpilot: "https://github.com/cezzanrangrej/ReconPilot",
     lens: "",
@@ -24,8 +25,122 @@ const SITE_CONFIG = {
 };
 
 const PROJECTS = {
+  "talent-market-scout": {
+    tag: "01 // LANGGRAPH AGENT · HIRING INTELLIGENCE",
+    title: "Talent Market Scout Agent",
+    summary:
+      "Ask a hiring question in plain English (like \"Senior Backend Engineer in Bengaluru\") and get back a validated market brief in JSON and Markdown. Built with LangGraph, it pulls live job postings from Adzuna and computes all salary, percentile, skill, and confidence numbers deterministically in Python.",
+    stack: "Python · LangGraph · OpenAI · FastAPI (SSE) · Adzuna API · Rich CLI · pytest",
+    highlights: [
+      "The LLM never does the math: salaries, percentiles, recency, skill counts, and confidence scores are computed in Python (src/analytics.py) and checked against LLM output.",
+      "Asks instead of guessing: pauses via LangGraph interrupt() in clarify_node and resumes with Command(resume=...) on ambiguous queries, or stops cleanly in reject_node if off-topic.",
+      "Widens thin searches (< 15 unique postings) up to twice in broaden_node and remembers currency preference per user_id via LangGraph InMemoryStore.",
+    ],
+    steps: [
+      {
+        name: "Intake & Clarify",
+        role: "intake_node · clarify_node · reject_node",
+        detail:
+          "Parses the query, runs a domain guard and ambiguity check, loads currency preferences from InMemoryStore, and pauses via HITL interrupt() in clarify_node if clarification is needed.",
+      },
+      {
+        name: "Plan & Fetch (Adzuna)",
+        role: "plan_node · fetch_node · broaden_node",
+        detail:
+          "Builds a validated 2-query SearchPlan, fetches live postings from the Adzuna API with retries and cumulative dedupe, and widens via broaden_node (up to 2 retries) when unique postings < 15.",
+      },
+      {
+        name: "Deterministic Analysis",
+        role: "analyze_node · src/analytics.py",
+        detail:
+          "Calculates salary bands, percentiles, recency, skill counts, and confidence scores deterministically in Python while treating raw job posting text as untrusted data.",
+      },
+      {
+        name: "MarketBrief Output",
+        role: "brief_node · FastAPI SSE / Rich CLI",
+        detail:
+          "Validates the generated MarketBrief narrative against the computed numbers and returns structured JSON and Markdown via the Rich CLI (app.py) or FastAPI SSE UI (src/api.py).",
+      },
+    ],
+    architectureNote:
+      "Stateful LangGraph workflow with HITL interrupt/resume, up to 2 automatic search-broadening loops, deterministic Python analytics, and currency memory in InMemoryStore.",
+    diagram: [
+      {
+        type: "node",
+        title: "START · User Hiring Query",
+        sub: "Rich CLI (app.py) or FastAPI + SSE UI (src/api.py)",
+        accent: "ink",
+      },
+      { type: "connector" },
+      {
+        type: "node",
+        title: "intake_node",
+        sub: "Parse query · Domain guard · InMemoryStore prefs · Ambiguity check",
+        accent: "lime",
+      },
+      { type: "connector", label: "Conditional Routing" },
+      {
+        type: "split",
+        branches: [
+          {
+            label: "needs_clarification = True",
+            blocks: [
+              {
+                type: "node",
+                title: "clarify_node",
+                sub: "HITL interrupt() & Command(resume=...)",
+                accent: "pink",
+              },
+            ],
+          },
+          {
+            label: "clear / out of domain",
+            blocks: [
+              {
+                type: "node",
+                title: "plan_node (or reject_node if off-topic)",
+                sub: "Build validated 2-query SearchPlan",
+                accent: "lime",
+              },
+            ],
+          },
+        ],
+      },
+      { type: "connector" },
+      {
+        type: "group",
+        title: "Live Fetch & Adaptive Broadening Loop",
+        columns: [
+          {
+            type: "node",
+            title: "fetch_node",
+            sub: "Adzuna API + retries + cumulative dedupe",
+          },
+          {
+            type: "node",
+            title: "broaden_node (retry < 2 & deduped < 15)",
+            sub: "Drop seniority / 90d window, then expand city → state/country",
+          },
+        ],
+      },
+      { type: "connector", label: "fatal OR deduped >= 15 OR retry >= 2" },
+      {
+        type: "node",
+        title: "analyze_node",
+        sub: "src/analytics.py · Deterministic salary, volume, skills & confidence (0 LLM math)",
+        accent: "lime",
+      },
+      { type: "connector" },
+      {
+        type: "node",
+        title: "brief_node → END",
+        sub: "Validated MarketBrief JSON + Markdown (checked against computed numbers)",
+        accent: "ink",
+      },
+    ],
+  },
   "url-shortener": {
-    tag: "01 // HIGH-LEVEL DESIGN",
+    tag: "02 // HIGH-LEVEL DESIGN",
     title: "T0tly — URL Shortener with Analytics",
     summary:
       "Built a URL shortener with click analytics running 9 Uvicorn workers across 3 containers behind nginx, decoupling click logging from redirects to preserve low-latency serving under load.",
@@ -144,7 +259,7 @@ const PROJECTS = {
     ],
   },
   reconpilot: {
-    tag: "02 // RAZORPAY BUILDATHON · AI FINANCE CONTROLLER",
+    tag: "03 // RAZORPAY BUILDATHON · AI FINANCE CONTROLLER",
     title: "ReconPilot — An AI Finance Controller",
     summary:
       "Finance reconciliation system built for Razorpay's buildathon (AI Finance Controller track) combining deterministic Python/Decimal accounting rules with parallel multi-agent exception triage.",
@@ -348,7 +463,7 @@ const PROJECTS = {
     ],
   },
   lens: {
-    tag: "03 // MAJOR PROJECT · TEAM OF 4 · RNSIT",
+    tag: "04 // MAJOR PROJECT · TEAM OF 4 · RNSIT",
     title: "LENS — Linguistic Evaluation and Neutrality Studio",
     summary:
       "Auditable local LLM evaluation platform connecting controlled synthetic dataset generation, frozen study manifests, persistent Ollama execution, strict schema scoring, and paired behavioral analysis across 8,640 calls (2,880 discovery + 5,760 fresh-stem replication).",
@@ -927,6 +1042,10 @@ const ICON_PATHS = {
 
 const LABEL_TO_ICON = {
   python: "python",
+  langgraph: "workflow",
+  openai: "spark",
+  "adzuna api": "api",
+  rich: "code",
   sql: "db",
   c: "code",
   "ai automation": "spark",
@@ -968,6 +1087,7 @@ const LABEL_TO_ICON = {
   "ai / llm": "spark",
   "backend & apis": "bolt",
   "databases & infra": "db",
+  "developer tools": "wrench",
   "ai coding & developer tools": "wrench",
   "core concepts": "layers",
 };
