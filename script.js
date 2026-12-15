@@ -30,11 +30,11 @@ const PROJECTS = {
     title: "Talent Market Scout Agent",
     summary:
       "Ask a hiring question in plain English (like \"Senior Backend Engineer in Bengaluru\") and get back a validated market brief in JSON and Markdown. Built with LangGraph, it pulls live job postings from Adzuna and computes all salary, percentile, skill, and confidence numbers deterministically in Python.",
-    stack: "Python · LangGraph · OpenAI · FastAPI (SSE) · Adzuna API · Rich CLI · pytest",
+    stack: "Python · LangGraph · OpenAI · FastAPI · Adzuna API · Streamlit",
     highlights: [
-      "The LLM never does the math: salaries, percentiles, recency, skill counts, and confidence scores are computed in Python (src/analytics.py) and checked against LLM output.",
-      "Asks instead of guessing: pauses via LangGraph interrupt() in clarify_node and resumes with Command(resume=...) on ambiguous queries, or stops cleanly in reject_node if off-topic.",
-      "Widens thin searches (< 15 unique postings) up to twice in broaden_node and remembers currency preference per user_id via LangGraph InMemoryStore.",
+      "Eliminated hallucinated salary figures across 6 live Adzuna India runs by isolating analytics in deterministic Python with guardrails and limiting the LLM to parsing and narrative.",
+      "Automated sparse-query recovery within a 2-retry broadening cap by orchestrating a LangGraph workflow with human-in-the-loop clarification (interrupt() / Command(resume=...)).",
+      "Ensured reliable live and offline execution, verified by 23 passing tests, by adding a mock run mode and deploying on Streamlit Cloud.",
     ],
     steps: [
       {
@@ -1045,6 +1045,7 @@ const LABEL_TO_ICON = {
   langgraph: "workflow",
   openai: "spark",
   "adzuna api": "api",
+  streamlit: "chart",
   rich: "code",
   sql: "db",
   c: "code",

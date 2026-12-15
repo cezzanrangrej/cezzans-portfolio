@@ -1300,7 +1300,8 @@ button:focus-visible {
   align-items: center;
 }
 
-.latex-contact a {
+.latex-contact a,
+.latex-row a {
   text-decoration: underline;
   text-underline-offset: 2px;
 }

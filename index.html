@@ -58,7 +58,8 @@
             <span class="mono-tag">BLR / IN</span>
           </div>
           <div class="profile-identity">
-            <img class="profile-avatar" src="assets/cezzan-avatar.jpg" alt="Cezzan Rangrej portrait" width="76" height="76" decoding="async">
+            <img class="profile-avatar" src="assets/cezzan-avatar.jpg" alt="Cezzan Rangrej portrait" width="76"
+              height="76" decoding="async">
             <div class="profile-identity-text">
               <strong>Cezzan Rangrej</strong>
               <span>CS &amp; Data Science · RNSIT</span>
@@ -110,7 +111,8 @@
               rel="noopener noreferrer">
               Live ↗
             </a>
-            <a class="btn-icon-project" id="repo-talent-market-scout" href="https://github.com/cezzanrangrej/talent-market-scout-agent" target="_blank"
+            <a class="btn-icon-project" id="repo-talent-market-scout"
+              href="https://github.com/cezzanrangrej/talent-market-scout-agent" target="_blank"
               rel="noopener noreferrer" aria-label="Talent Market Scout GitHub repository" title="GitHub Repository">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path
@@ -123,7 +125,8 @@
         <p class="project-desc">
           A LangGraph hiring-market intelligence agent for recruiters and hiring teams: ask a plain-English hiring
           question (like "Senior Backend Engineer in Bengaluru") and get back a validated market brief in JSON and
-          Markdown, pulling live job postings from Adzuna and doing all salary and skill math deterministically in Python.
+          Markdown, pulling live job postings from Adzuna and doing all salary and skill math deterministically in
+          Python.
         </p>
 
         <div class="pipeline-box" data-pipeline="talent-market-scout">
@@ -170,7 +173,7 @@
             <li>OpenAI</li>
             <li>FastAPI</li>
             <li>Adzuna API</li>
-            <li>Rich</li>
+            <li>Streamlit</li>
           </ul>
         </div>
       </div>
@@ -468,7 +471,6 @@
             <ul class="skill-pills">
               <li>Python</li>
               <li>SQL</li>
-              <li>C</li>
             </ul>
           </article>
 
@@ -477,6 +479,7 @@
             <ul class="skill-pills">
               <li>AI Automation</li>
               <li>n8n Cloud</li>
+              <li>Claude code</li>
               <li>LLM APIs</li>
               <li>Tool Calling</li>
             </ul>
@@ -497,8 +500,6 @@
             <ul class="skill-pills">
               <li>MySQL</li>
               <li>MongoDB</li>
-              <li>PostgreSQL</li>
-              <li>Redis</li>
               <li>SQLite</li>
               <li>Docker</li>
             </ul>
@@ -765,13 +766,12 @@
         <section class="latex-section">
           <h4>TECHNICAL SKILLS</h4>
           <ul class="latex-bullets">
-            <li><strong>Languages:</strong> Python, SQL, C</li>
+            <li><strong>Languages:</strong> Python, SQL</li>
             <li><strong>AI / LLM:</strong> AI Automation, n8n Cloud, LLM APIs, Tool Calling</li>
-            <li><strong>Backend &amp; APIs:</strong> FastAPI, REST APIs, Node.js, API Integration</li>
+            <li><strong>Backend &amp; APIs:</strong> FastAPI, REST APIs, Node.js</li>
             <li><strong>Databases &amp; Infrastructure:</strong> MySQL, MongoDB</li>
             <li><strong>Developer Tools:</strong> Git, GitHub, VS Code, k6</li>
-            <li><strong>Core Concepts:</strong> Data Structures &amp; Algorithms, DBMS, Problem Solving, System Design
-              Basics</li>
+            <li><strong>Core Concepts:</strong> Data Structures, DBMS, Problem Solving, System Design Basics</li>
           </ul>
         </section>
 
@@ -780,34 +780,57 @@
 
           <div class="latex-project">
             <div class="latex-row">
-              <strong>T0tly – URL Shortener with Analytics</strong>
-              <em>Python, FastAPI, Redis, PostgreSQL, nginx, Docker, k6</em>
+              <span><strong>Talent Market Scout – AI Labor-Market Agent</strong> | <a
+                  href="https://joveo-tms.streamlit.app/" target="_blank" rel="noopener noreferrer">Live</a> | <a
+                  href="https://github.com/cezzanrangrej/talent-market-scout-agent" target="_blank"
+                  rel="noopener noreferrer">GitHub</a></span>
+              <em>Python, LangGraph, OpenAI, Adzuna API, Streamlit</em>
             </div>
             <ul class="latex-bullets">
-              <li>Built a <strong>URL shortener with click analytics</strong>, running <strong>9 Uvicorn
-                  workers</strong> across 3 containers behind <strong>nginx</strong>.</li>
-              <li><strong>Decoupled click logging from redirects</strong> using a bounded drop-on-overflow queue,
-                batched <strong>PostgreSQL binary COPY</strong>, and asynchronous commits, trading guaranteed click
-                delivery for non-blocking enqueueing.</li>
-              <li>Measured <strong>~9k req/s at 97 ms p99</strong> with analytics and zero HTTP failures (12k-target
-                <strong>k6</strong> test, load generator on the same laptop).</li>
-              <li>Achieved <strong>4.46 ms p99</strong> with nginx-cached redirects in a separate 20k req/s target test
-                (app analytics bypassed).</li>
+              <li>Eliminated hallucinated salary figures across <strong>6 live Adzuna India runs</strong>, by isolating
+                analytics in deterministic Python with guardrails and limiting the LLM to parsing and narrative.</li>
+              <li>Automated sparse-query recovery within a <strong>2-retry broadening cap</strong>, by orchestrating a
+                <strong>LangGraph</strong> workflow with human-in-the-loop clarification.
+              </li>
+              <li>Ensured reliable live and offline execution, verified by <strong>23 passing tests</strong>, by adding
+                a mock run mode and deploying on <strong>Streamlit Cloud</strong>.</li>
             </ul>
           </div>
 
           <div class="latex-project">
             <div class="latex-row">
-              <strong>ReconPilot – An AI Finance Controller</strong>
+              <span><strong>T0tly – URL Shortener with Analytics</strong> | <a
+                  href="https://github.com/cezzanrangrej/t0tly" target="_blank"
+                  rel="noopener noreferrer">GitHub</a></span>
+              <em>Python, FastAPI, Redis, PostgreSQL, nginx, Docker, k6</em>
+            </div>
+            <ul class="latex-bullets">
+              <li>Scaled redirects with live analytics to <strong>~9k req/s at 97 ms p99</strong> with <strong>0 HTTP
+                  failures</strong> (12k-target <strong>k6</strong> test), by running <strong>9 Uvicorn workers</strong>
+                across 3 Docker containers behind <strong>nginx</strong>.</li>
+              <li>Prevented write bottlenecks on redirects, maintaining <strong>0% HTTP failure under burst
+                  load</strong>, by decoupling click logging via a bounded drop-on-overflow queue and batched
+                <strong>PostgreSQL binary COPY</strong>.
+              </li>
+              <li>Cut redirect tail latency to <strong>4.46 ms p99</strong> in a <strong>20k req/s</strong> target test,
+                by serving cached redirects directly from <strong>nginx</strong> (app analytics bypassed).</li>
+            </ul>
+          </div>
+
+          <div class="latex-project">
+            <div class="latex-row">
+              <span><strong>ReconPilot – An AI Finance Controller</strong> | <a
+                  href="https://github.com/cezzanrangrej/ReconPilot" target="_blank"
+                  rel="noopener noreferrer">GitHub</a></span>
               <em>Python, FastAPI, React, OpenRouter, Pydantic, SQLite</em>
             </div>
             <ul class="latex-bullets">
-              <li><strong>Accelerated reconciliation</strong>, with <strong>70–95% of transactions matching
-                  deterministically</strong>, by implementing six accounting rules using Python and Decimal.</li>
-              <li><strong>Reduced AI token usage by over 90%</strong> by routing only ambiguous exceptions to parallel
+              <li>Accelerated transaction reconciliation, matching <strong>70–95% of entries deterministically</strong>,
+                by implementing six accounting rules in Python with Decimal precision.</li>
+              <li>Reduced <strong>AI token usage by over 90%</strong>, by routing only ambiguous exceptions to parallel
                 multi-agent investigation batches.</li>
-              <li><strong>Improved audit reliability</strong>, verified by <strong>304 passing tests</strong> and strict
-                accounting-invariant enforcement, by maintaining immutable reconciliation trails in SQLite.</li>
+              <li>Strengthened audit reliability, verified by <strong>304 passing tests</strong>, by enforcing
+                accounting invariants and immutable reconciliation trails in SQLite.</li>
             </ul>
           </div>
 
@@ -817,13 +840,14 @@
               <em>Major Project, Team of 4 | Next.js, FastAPI, SQLite, Ollama</em>
             </div>
             <ul class="latex-bullets">
-              <li>Developed a local LLM evaluation platform with dataset generation, experiment monitoring, response
-                inspection, and research analytics using <strong>Next.js, FastAPI, SQLite, and Ollama</strong>.</li>
-              <li>Executed reproducible prompt-sensitivity studies comprising <strong>8,640 inference calls</strong>
-                across <strong>3 quantized models, 3 tasks, and 5 prompt conditions</strong>, using seeded datasets and
-                frozen experiment manifests.</li>
-              <li>Identified prompt-format failures, including <strong>115 malformed Granite responses</strong> under
-                whitespace-modified XOR prompts, through strict response validation and paired behavioral analysis.</li>
+              <li>Executed reproducible prompt-sensitivity benchmarks across <strong>8,640 inference calls</strong>
+                (<strong>3 quantized models, 3 tasks, 5 conditions</strong>), by enforcing seeded datasets and frozen
+                manifests on <strong>Ollama</strong>.</li>
+              <li>Uncovered prompt-format regressions, isolating <strong>115 malformed Granite responses</strong> on
+                whitespace-modified XOR prompts, by adding strict response validation and paired behavioral analysis.
+              </li>
+              <li>Unified local LLM evaluation across dataset generation, live monitoring, and response inspection, by
+                building a full-stack studio with <strong>Next.js, FastAPI, and SQLite</strong>.</li>
             </ul>
           </div>
         </section>
